@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Калькулятор PWA</title>
+
+    <!-- PWA: манифест + тема -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d47a1">
+    <!-- iOS не читает manifest — даём иконку и флаги отдельно -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Калькулятор">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <div class="calc">
+            <div class="topbar">
+                <span class="title">Калькулятор</span>
+                <span class="badge" id="net-badge" title="Статус сети">●</span>
+            </div>
+
+            <div class="screen">
+                <div class="expr" id="expr"></div>
+                <div class="main" id="display">0</div>
+            </div>
+
+            <div class="mem-row">
+                <div class="key mem" data-mem="MC">MC</div>
+                <div class="key mem" data-mem="MR">MR</div>
+                <div class="key mem" data-mem="M+">M+</div>
+                <div class="key mem" data-mem="M-">M−</div>
+            </div>
+
+            <div class="grid">
+                <div class="key func" data-action="clear">C</div>
+                <div class="key func" data-action="clearEntry">CE</div>
+                <div class="key func" data-action="backspace">⌫</div>
+                <div class="key op" data-op="/">÷</div>
+
+                <div class="key" data-digit="7">7</div>
+                <div class="key" data-digit="8">8</div>
+                <div class="key" data-digit="9">9</div>
+                <div class="key op" data-op="*">×</div>
+
+                <div class="key" data-digit="4">4</div>
+                <div class="key" data-digit="5">5</div>
+                <div class="key" data-digit="6">6</div>
+                <div class="key op" data-op="-">−</div>
+
+                <div class="key" data-digit="1">1</div>
+                <div class="key" data-digit="2">2</div>
+                <div class="key" data-digit="3">3</div>
+                <div class="key op" data-op="+">+</div>
+
+                <div class="key" data-action="negate">±</div>
+                <div class="key" data-digit="0">0</div>
+                <div class="key" data-action="comma">,</div>
+                <div class="key equals" data-action="equals">=</div>
+            </div>
+        </div>
+
+        <button id="install" class="install-btn" hidden>⬇️ Установить на устройство</button>
+        <p class="hint" id="offline-hint">Работает офлайн после первого открытия</p>
+    </div>
+
+    <!-- Логика калькулятора + регистрация SW + кнопка установки -->
+    <script src="app.js"></script>
+</body>
+</html>
